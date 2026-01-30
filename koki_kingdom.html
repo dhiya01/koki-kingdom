@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مملكة كوكي الأسطورية 🌸</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Cairo', sans-serif; margin: 0; background: #fff0f5; }
+.royal-font { font-family: 'Aref Ruqaa', serif; }
+
+/* الصفحة الأولى: قصر الأنمي */
+#gate-page {
+background: linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 192, 203, 0.5)),
+url('https://wallpaperaccess.com/full/1511671.jpg'); /* صورة قصر أنمي وردي */
+background-size: cover; background-position: center;
+height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+
+.soft-card {
+background: rgba(255, 255, 255, 0.9);
+backdrop-filter: blur(10px);
+border: 3px solid #ffb6c1;
+border-radius: 40px;
+padding: 40px;
+box-shadow: 0 20px 40px rgba(255, 182, 193, 0.4);
+text-align: center;
+width: 90%; max-width: 450px;
+}
+
+.golden-text {
+background: linear-gradient(to right, #d4af37, #f1c40f);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+font-weight: bold;
+}
+
+/* التدرج الوردي الفاخر */
+#main-menu {
+display: none;
+background: linear-gradient(180deg, #ffdde1 0%, #ee9ca7 100%);
+min-height: 100vh; padding: 40px 20px;
+}
+
+.pink-btn {
+background: linear-gradient(45deg, #ff758c, #ff7eb3);
+color: white; border-radius: 20px;
+padding: 20px; font-size: 1.4rem; font-weight: bold;
+box-shadow: 0 10px 20px rgba(255, 117, 140, 0.3);
+transition: 0.3s; border: 2px solid #fff;
+}
+.pink-btn:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(255, 117, 140, 0.5); }
+
+/* المخطوطة الورقية (Scroll) */
+.scroll-paper {
+background: #fffdf5;
+border-left: 15px solid #f8bbd0;
+border-right: 15px solid #f8bbd0;
+border-radius: 10px;
+padding: 40px;
+box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+position: relative;
+}
+
+.modal-overlay {
+background: rgba(255, 240, 245, 0.96);
+position: fixed; inset: 0; z-index: 100;
+display: flex; align-items: center; justify-content: center; padding: 15px;
+}
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="gate-page">
+<div class="mb-8">
+<h1 class="text-4xl md:text-6xl text-white royal-font drop-shadow-lg p-4 bg-pink-400/50 rounded-full">مملكة كوكي للطهو 🌸</h1>
+</div>
+
+<div class="soft-card">
+<h2 class="text-2xl text-pink-600 mb-6 font-bold">مرحباً بكِ يا ملكة القصر</h2>
+<p class="text-gray-500 mb-6 italic">أدخلي المفتاح</p>
+<input type="text" id="passInput" class="w-full p-4 rounded-2xl border-2 border-pink-200 text-center text-xl mb-6 outline-none focus:border-pink-400" placeholder="athir love u koki">
+<button onclick="checkPassword()" class="pink-btn w-full">فتح البوابة السحرية ✨</button>
+</div>
+</div>
+
+<div id="warning-modal" class="modal-overlay hidden">
+<div class="scroll-paper max-w-lg text-center">
+<h2 class="text-3xl font-bold text-pink-700 mb-6 royal-font">تخذير !</h2>
+<p class="text-xl leading-relaxed text-gray-700">
+هذه الوصفات المدونة هنا لا يمكن لأحد تحمل جمالها ومذاقها.. فهي من تأليف ملكة الطبخ وحاكمة علم الطهو  <br>
+<span class="text-pink-500 font-bold text-3xl italic">" كوكي "</span>
+</p>
+<div class="mt-10 flex flex-col gap-4">
+<button onclick="enterKingdom()" class="pink-btn">استمرار 💖</button>
+<button onclick="location.reload()" class="text-gray-400 underline">العودة</button>
+</div>
+</div>
+</div>
+
+<div id="main-menu">
+<div class="max-w-4xl mx-auto">
+<h2 class="text-5xl text-center text-white royal-font mb-16 drop-shadow-md">إبداعات الملكة كوكي 🍬</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 px-4">
+<button onclick="openCategory('sweets')" class="pink-btn">🍰 حلويات الملكة</button>
+<button onclick="openCategory('dishes')" class="pink-btn">🥘 أطباق الملكة</button>
+<button onclick="openCategory('juices')" class="pink-btn">🍹 عصائر الملكة</button>
+<button onclick="openCategory('creations')" class="pink-btn">✨ إبداعات الملكة</button>
+</div>
+
+<div class="text-center mt-20 text-white/70 italic">
+ أحبك دائماً
+</div>
+</div>
+</div>
+
+<div id="category-page" class="modal-overlay hidden">
+<div class="scroll-paper w-full max-w-2xl">
+<h2 id="category-title" class="text-3xl text-center text-pink-700 royal-font border-b-2 border-pink-100 pb-4 mb-6"></h2>
+<div id="recipes-list" class="space-y-4 max-h-80 overflow-y-auto p-2 mb-8"></div>
+<div class="flex justify-between gap-4">
+<button onclick="showAddForm()" class="bg-green-500 text-white px-6 py-2 rounded-full font-bold">إضافة وصفة +</button>
+<button onclick="backToMenu()" class="bg-pink-400 text-white px-6 py-2 rounded-full font-bold">العودة للقائمة</button>
+</div>
+</div>
+</div>
+
+<div id="add-form" class="modal-overlay hidden">
+<div class="scroll-paper w-full max-w-xl">
+<h2 class="text-2xl font-bold text-pink-600 mb-6 text-center">إضافة لمسة سحرية 📝</h2>
+<div class="space-y-4">
+<div>
+<label class="block font-bold text-pink-400 mb-1">اسم الوصفة:</label>
+<input type="text" id="recipeName" class="w-full p-3 border-2 border-pink-50 rounded-xl outline-none">
+</div>
+<div>
+<label class="block font-bold text-pink-400 mb-1">المقادير:</label>
+<textarea id="recipeIngredients" rows="3" class="w-full p-3 border-2 border-pink-50 rounded-xl outline-none"></textarea>
+</div>
+<div>
+<label class="block font-bold text-pink-400 mb-1">طريقة التحضير:</label>
+<textarea id="recipeMethod" rows="4" class="w-full p-3 border-2 border-pink-50 rounded-xl outline-none"></textarea>
+</div>
+<button onclick="saveRecipe()" class="pink-btn w-full">حفظ الوصفة في سجلاتي 💖</button>
+<button onclick="closeAddForm()" class="w-full text-gray-400 mt-2">إلغاء</button>
+</div>
+</div>
+</div>
+
+<div id="recipe-view" class="modal-overlay hidden">
+<div class="scroll-paper w-full max-w-2xl overflow-y-auto max-h-[90vh]">
+<h2 id="viewName" class="text-4xl text-center text-pink-700 royal-font mb-6 border-b-4 border-pink-50 pb-2"></h2>
+<div class="mb-6">
+<h4 class="font-bold text-pink-500 text-xl mb-2">🌸 المقادير:</h4>
+<p id="viewIngredients" class="whitespace-pre-wrap text-gray-700 bg-pink-50/50 p-4 rounded-2xl"></p>
+</div>
+<div class="mb-8">
+<h4 class="font-bold text-pink-500 text-xl mb-2">🍳 الطريقة:</h4>
+<p id="viewMethod" class="whitespace-pre-wrap text-gray-700 bg-white p-4 rounded-2xl border border-pink-50"></p>
+</div>
+<button onclick="document.getElementById('recipe-view').classList.add('hidden')" class="pink-btn w-full">إغلاق المخطوطة</button>
+</div>
+</div>
+
+<script>
+const PASS = "athir love u koki";
+let currentCat = '';
+
+function checkPassword() {
+if(document.getElementById('passInput').value.trim() === PASS) {
+document.getElementById('warning-modal').classList.remove('hidden');
+} else {
+alert("الكود خاطئ.. حاولي مجدداً  🌸");
+}
+}
+
+function enterKingdom() {
+document.getElementById('gate-page').classList.add('hidden');
+document.getElementById('warning-modal').classList.add('hidden');
+document.getElementById('main-menu').style.display = 'block';
+}
+
+function openCategory(cat) {
+currentCat = cat;
+const titles = {'sweets': 'حلويات الملكة', 'dishes': 'اطباق الملكة', 'juices': 'عصائر الملكة', 'creations': 'مخطوطة الإبداعات'};
+document.getElementById('category-title').innerText = titles[cat];
+document.getElementById('category-page').classList.remove('hidden');
+loadRecipes();
+}
+
+function backToMenu() { document.getElementById('category-page').classList.add('hidden'); }
+function showAddForm() { document.getElementById('add-form').classList.remove('hidden'); }
+function closeAddForm() { document.getElementById('add-form').classList.add('hidden'); }
+
+function saveRecipe() {
+const name = document.getElementById('recipeName').value;
+const ing = document.getElementById('recipeIngredients').value;
+const method = document.getElementById('recipeMethod').value;
+if(!name || !ing || !method) return alert("الرجاء ملء كل التفاصيل");
+
+let data = JSON.parse(localStorage.getItem(currentCat) || '[]');
+data.push({name, ing, method});
+localStorage.setItem(currentCat, JSON.stringify(data));
+closeAddForm();
+loadRecipes();
+document.getElementById('recipeName').value = '';
+document.getElementById('recipeIngredients').value = '';
+document.getElementById('recipeMethod').value = '';
+}
+
+function loadRecipes() {
+const list = document.getElementById('recipes-list');
+list.innerHTML = '';
+let data = JSON.parse(localStorage.getItem(currentCat) || '[]');
+data.forEach((r) => {
+const d = document.createElement('div');
+d.className = "bg-white p-4 rounded-2xl border-l-8 border-pink-400 flex justify-between items-center shadow-sm cursor-pointer hover:bg-pink-50";
+d.innerHTML = `<span class="font-bold text-gray-700">${r.name}</span> <span class="text-pink-400">فتح 📖</span>`;
+d.onclick = () => {
+document.getElementById('viewName').innerText = r.name;
+document.getElementById('viewIngredients').innerText = r.ing;
+document.getElementById('viewMethod').innerText = r.method;
+document.getElementById('recipe-view').classList.remove('hidden');
+};
+list.appendChild(d);
+});
+}
+</script>
+</body>
+</html>
